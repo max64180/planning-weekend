@@ -29,6 +29,7 @@ h4{margin:.55rem 0 .2rem}
 .event{position:absolute;border:1px solid #187456;border-left:4px solid #187456;border-radius:.36rem;overflow:hidden;padding:.15rem .25rem;overflow-wrap:anywhere;line-height:1.12}
 .event.pending{border-color:#986500}
 .event.muted-duration{background:#f0f1f3}
+.duration-warning{color:#a12738;font-weight:650}
 .event small,.opponent{font-size:.75rem;display:block;margin-top:.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .event strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .event.has-icon strong{padding-right:1rem}
@@ -100,14 +101,16 @@ function agenda(title, first, last, events) {
     const name=safe(event.categories.join(' + '));
     const opponent=safe(event.opponent || 'Avversario da definire');
     const kind=icon(event.type);
-    const time=clock(event.start)+'–'+clock(event.end)+(event.provisionalDuration?' (provvisorio)':'');
+    const time=clock(event.start)+'–'+clock(event.end);
+    const warning=event.provisionalDuration?'verificare durata':'';
     const height=pos(to)-pos(from)-2, width=100/event.width;
     const density=height<17?' tiny':height<38?' compact':'';
-    const description=name+' · '+opponent+' · '+time+' · '+safe(event.type);
+    const description=name+' · '+opponent+' · '+time+(warning?' · '+warning:'')+' · '+safe(event.type);
     return '<div class="event '+(event.confirmed?'booked':'pending')+density+(event.mutedDuration?' muted-duration':'')+(kind?' has-icon':'')+'" aria-label="'+description+
       '" title="'+description+'" style="top:'+(pos(from)+1)+'px;height:'+Math.max(1,height)+'px;left:calc('+
       (event.lane*width)+'% + 2px);width:calc('+width+'% - 4px)">'+(height>=17?kind:'')+'<strong>'+name+'</strong>'+
-      (height>=30?'<span class="opponent">'+opponent+'</span>':'')+(height>=48?'<small>'+time+'</small>':'')+'</div>';
+      (height>=30?'<span class="opponent">'+opponent+'</span>':'')+
+      (height>=48?'<small>'+time+(warning?' <span class="duration-warning">'+warning+'</span>':'')+'</small>':'')+'</div>';
   }).join('');
   return '<h4>'+title+'</h4><div class="agenda" style="height:'+pos(last)+'px">'+stripes+ticks+cards+'</div>';
 }
