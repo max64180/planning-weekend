@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Disponibilità weekend</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#172e47;background:#eef3f8;font:1rem/1.35 system-ui,sans-serif}
+body{margin:0}
+main,header>div{max-width:48rem;margin:auto;padding-inline:.75rem}
+header{background:#122c46;color:white;border-bottom:5px solid #ffd525;padding-block:1.2rem}
+h1{font-size:clamp(1.7rem,6vw,2.55rem);line-height:1.05;margin:0 0 .45rem}
+header p{margin:0;color:#dbe8f5}
+fieldset{display:flex;flex-wrap:wrap;align-items:end;gap:.65rem 1rem;margin:1rem 0;border:0;padding:0}
+fieldset label:first-child{display:grid;gap:.2rem;flex:1;min-width:9rem}
+select{font:inherit;color:inherit;background:white;border:1px solid #7d93aa;border-radius:.45rem;padding:.5rem}
+.check{display:flex;align-items:center;gap:.35rem;min-height:2.5rem}
+input{width:1.15rem;height:1.15rem;accent-color:#173754}
+.legend{background:white;border-radius:.5rem;padding:.65rem .75rem;margin-bottom:1rem}
+.legend summary{cursor:pointer;font-weight:650}
+.legend ul{display:flex;flex-wrap:wrap;gap:.45rem .8rem;list-style:none;padding:0;margin:.6rem 0 0}
+.legend li,.event-meta{display:flex;align-items:center;gap:.3rem}
+.swatch{width:1rem;height:1rem;border-radius:.2rem;display:inline-block}
+.weekend{margin:0 0 1.15rem}
+h2{font-size:1.2rem;background:#122c46;color:white;border-radius:.55rem .55rem 0 0;margin:0;padding:.65rem .75rem}
+.count{background:#dce7f3;margin:0;padding:.4rem .7rem;font-size:.94rem;font-weight:650}
+table{width:100%;table-layout:fixed;border-spacing:.22rem}
+col.category{width:23%}
+th,td{text-align:left;vertical-align:top;padding:0}
+thead th{font-size:.875rem;padding:.35rem .25rem}
+tbody th,.slot-free,.event{border-radius:.35rem;padding:.4rem .32rem;background:white}
+tbody th{font-size:.9rem;overflow-wrap:anywhere}
+.slot-free{font-size:.9rem;color:#486075;border:1px solid #c8d6e5}
+.free-category,.red{background:#ffd9df;color:#86233b}
+.confirmed{background:#d9f2e3}
+.pending{background:#fff0bd}
+.event+.event{margin-top:.25rem}
+.event-meta{font-size:.875rem;font-weight:650;flex-wrap:wrap;margin-bottom:.3rem}
+.event-meta .symbols{display:inline-flex;gap:.22rem;margin-left:auto}
+.opponent{font-size:1rem;overflow-wrap:anywhere;line-height:1.15}
+svg{width:1.06rem;height:1.06rem;flex:none;vertical-align:middle}
+.weekday-event{display:grid;grid-template-columns:1fr 1.5fr;gap:.5rem;padding:.55rem 0}
+.weekday-event p{margin:.3rem 0}
+.empty{padding:.75rem;background:white;border-radius:.4rem}
+</style>
+</head>
+<body>
+<header><div><h1>Disponibilità weekend</h1><p id="updated"></p></div></header>
+<main>
+<fieldset>
+<label>Categoria<select id="category"><option value="">Tutte le categorie</option></select></label>
+<label class="check"><input type="checkbox" id="free"> Solo slot liberi</label>
+</fieldset>
+<details class="legend"><summary>Legenda</summary><ul id="legend"></ul></details>
+<div id="calendar"></div>
+</main>
+<script id="data" type="application/json">{"updated":"03/12/2026","categories":["2014 Blu","2014 Gialli","2015","2016","2017","2018 Blu","2018 Gialli","2019 Blu","2019 Gialli","2020/21"],"weekends":[{"label":"5 dic – 6 dic 2026","days":[{"label":"sabato 5","events":[{"category":"2019 Blu","opponent":"Lions","place":"Trasferta","type":"Triangolare","confirmed":true,"time":"09:01"},{"category":"2020/21","opponent":"F.C.D. Muggiò","place":"Casa","type":"Amichevole","confirmed":true,"time":"09:30"},{"category":"2019 Gialli","opponent":"Lions","place":"Trasferta","type":"Triangolare","confirmed":true,"time":"10:01"},{"category":"2017","opponent":"F.C.D. Muggiò","place":"Casa","type":"Triangolare","confirmed":true,"time":"11:00"},{"category":"2018 Blu","opponent":"F.C.D. Muggiò","place":"Casa","type":"Triangolare","confirmed":true,"time":"11:00"},{"category":"2018 Gialli","opponent":"F.C.D. Muggiò","place":"Casa","type":"Triangolare","confirmed":true,"time":"11:00"},{"category":"2015","opponent":"F.C.D. Muggiò","place":"Casa","type":"Amichevole","confirmed":true,"time":"14:00"},{"category":"2016","opponent":"F.C.D. Muggiò","place":"Casa","type":"Amichevole","confirmed":true,"time":"14:00"},{"category":"2014 Gialli","opponent":"F.C.D. Muggiò","place":"Casa","type":"Amichevole","confirmed":true,"time":"15:30"},{"category":"2014 Blu","opponent":"F.C.D. Muggiò","place":"Casa","type":"Amichevole","confirmed":true,"time":"15:30"}]},{"label":"domenica 6","events":[{"category":"2018 Gialli","opponent":"GES Monza","place":"Casa","type":"Amichevole","confirmed":true,"time":"09:00"}]}]},{"label":"12 dic – 13 dic 2026","days":[{"label":"sabato 12","events":[{"category":"2018 Blu","opponent":"GES Monza","place":"Casa","type":"Amichevole","confirmed":true,"time":"09:30"},{"category":"2016","opponent":"GES Monza","place":"Casa","type":"Amichevole","confirmed":true,"time":"14:00"},{"category":"2015","opponent":"Aurora Varedo","place":"Casa","type":"Amichevole","confirmed":true,"time":"15:30"},{"category":"2019 Blu","opponent":"Molinello A.S.D.","place":"Trasferta","type":"Campionato","confirmed":true,"time":"15:30"},{"category":"2017","opponent":"Cornaredo","place":"Trasferta","type":"Triangolare","confirmed":false,"time":"00:00"},{"category":"2014 Blu","opponent":"Cornaredo","place":"Trasferta","type":"Triangolare","confirmed":false,"time":"00:00"},{"category":"2020/21","opponent":"A.S.D. Leo Team","place":"Trasferta","type":"Amichevole","confirmed":false,"time":"00:00"}]},{"label":"domenica 13","events":[{"category":"2019 Gialli","opponent":"Concorezzese","place":"Casa","type":"Amichevole","confirmed":true,"time":"14:00"},{"category":"2018 Gialli","opponent":"Centro Schiaffino","place":"Casa","type":"Amichevole","confirmed":true,"time":"14:00"},{"category":"2014 Gialli","opponent":"Centro Schiaffino","place":"Casa","type":"Amichevole","confirmed":false,"time":"15:30"}]}]},{"label":"19 dic – 20 dic 2026","days":[{"label":"sabato 19","events":[{"category":"2019 Blu","opponent":"S. Albino S. Damiano","place":"Casa","type":"Campionato","confirmed":true,"time":"09:30"},{"category":"2020/21","opponent":"Aurora Varedo","place":"Casa","type":"Amichevole","confirmed":true,"time":"09:30"},{"category":"2018 Blu","opponent":"Real Trezzano - Colombo","place":"Trasferta","type":"Triangolare","confirmed":true,"time":"09:30"},{"category":"2019 Gialli","opponent":"Aurora Varedo","place":"Trasferta","type":"Amichevole","confirmed":true,"time":"10:00"},{"category":"2018 Gialli","opponent":"Real Trezzano - Colombo","place":"Trasferta","type":"Triangolare","confirmed":true,"time":"10:15"},{"category":"2015","opponent":"GES Monza","place":"Trasferta","type":"Amichevole","confirmed":true,"time":"14:00"},{"category":"2014 Gialli","opponent":"Ausonia","place":"Casa","type":"Amichevole","confirmed":true,"time":"14:00"},{"category":"2014 Blu","opponent":"Ausonia","place":"Casa","type":"Amichevole","confirmed":true,"time":"15:30"}]},{"label":"domenica 20","events":[{"category":"2016","opponent":"Gerardiana","place":"Trasferta","type":"Amichevole","confirmed":true,"time":"16:00"},{"category":"2017","opponent":"Lions","place":"Trasferta","type":"Amichevole","confirmed":true,"time":"16:00"}]}]},{"label":"16 gen – 17 gen 2027","days":[{"label":"sabato 16","events":[{"category":"2019 Gialli","opponent":"Centro Schiaffino","place":"Casa","type":"Amichevole","confirmed":true,"time":"09:30"},{"category":"2019 Blu","opponent":"Centro Schiaffino","place":"Casa","type":"Amichevole","confirmed":true,"time":"09:30"},{"category":"2020/21","opponent":"Polisportiva di Nova","place":"Trasferta","type":"Amichevole","confirmed":true,"time":"09:30"},{"category":"2015","opponent":"Rondinella","place":"Trasferta","type":"Amichevole","confirmed":true,"time":"10:00"},{"category":"2018 Gialli","opponent":"Polisportiva di Nova","place":"Trasferta","type":"Amichevole","confirmed":true,"time":"11:00"},{"category":"2018 Blu","opponent":"Polisportiva di Nova","place":"Trasferta","type":"Amichevole","confirmed":true,"time":"11:00"},{"category":"2014 Gialli","opponent":"AC Lissone","place":"Casa","type":"Amichevole","confirmed":true,"time":"14:00"},{"category":"2014 Blu","opponent":"PSG Molteno","place":"Casa","type":"Amichevole","confirmed":true,"time":"15:30"}]},{"label":"domenica 17","events":[{"category":"2016","opponent":"Desio Academy","place":"Trasferta","type":"Amichevole","confirmed":true,"time":"14:15"}]}]},{"label":"23 gen – 24 gen 2027","days":[{"label":"sabato 23","events":[{"category":"2019 Gialli","opponent":"Zibido San Giacomo","place":"Trasferta","type":"Amichevole","confirmed":true,"time":"10:00"},{"category":"2019 Blu","opponent":"Zibido San Giacomo","place":"Trasferta","type":"Amichevole","confirmed":true,"time":"10:00"}]},{"label":"domenica 24","events":[{"category":"2016","opponent":"Centro Schiaffino","place":"Trasferta","type":"Triangolare","confirmed":false,"time":"00:00"},{"category":"2017","opponent":"Centro Schiaffino","place":"Trasferta","type":"Triangolare","confirmed":false,"time":"00:00"}]}]},{"label":"30 gen – 31 gen 2027","days":[{"label":"sabato 30","events":[{"category":"2014 Gialli","opponent":"Cormano Milano","place":"Casa","type":"Amichevole","confirmed":true,"time":"14:00"}]},{"label":"domenica 31","events":[]}]},{"label":"6 feb – 7 feb 2027","days":[{"label":"sabato 6","events":[]},{"label":"domenica 7","events":[]}]},{"label":"13 feb – 14 feb 2027","days":[{"label":"sabato 13","events":[]},{"label":"domenica 14","events":[{"category":"2017","opponent":"Centro Schiaffino","place":"Trasferta","type":"Torneo","confirmed":false,"time":"00:00"},{"category":"2018 Blu","opponent":"Centro Schiaffino","place":"Trasferta","type":"Torneo","confirmed":false,"time":"00:00"}]}]}],"midweek":[{"category":"2016","opponent":"ASD Lions","place":"Trasferta","type":"Amichevole","confirmed":true,"time":"18:30","label":"giovedì 17 dicembre"}]}</script>
+<script>
+const rawCalendar = document.querySelector('#data').textContent;
+if (!rawCalendar.trim().startsWith('{')) {
+  document.querySelector('main').innerHTML = '<p class="empty">Questo file è il modello. <a href="./dist/index.html">Apri il calendario con le partite</a>.</p>';
+} else {
+const data = JSON.parse(rawCalendar);
+const icons = {
+  casa:['Casa','M2 11l10-8 10 8M5 9v12h14V9M10 21v-7h4v7'],
+  trasferta:['Trasferta','M3 16v-4l3-2 2-5h8l2 5 3 2v4zM6 10h12M6 16v3m12-3v3'],
+  campionato:['Campionato','M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 7l5 4-2 5H9l-2-5zM12 2v5m5 4 5-2m-7 7 3 4m-9-4-3 4m1-9L2 9'],
+  amichevole:['Amichevole','M2 11l5-5 5 2 5-2 5 5-4 6-5 3L6 15zM12 8l-4 4 3 2 3-3 5 5m-6 0 3 3'],
+  triangolare:['Triangolare','M12 3 22 21H2z'],
+  torneo:['Torneo','M6 3h12v5a6 6 0 0 1-12 0zM6 5H2v3a5 5 0 0 0 5 5m11-8h4v3a5 5 0 0 1-5 5m-5 1v6m-5 1h10']
+};
+function icon(key) {
+  const definition = icons[key.toLowerCase()];
+  if (!definition) return '';
+  const [name, path] = definition;
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="'+name+'"><title>'+name+'</title><path d="'+path+'"/></svg>';
+}
+function safe(value) {
+  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+function eventCard(event) {
+  const time = event.time === '00:00' ? 'Ora da definire' : event.time;
+  const home = event.place.toLowerCase() === 'casa';
+  const opponent = safe(event.opponent || 'Avversario da definire');
+  return '<div class="event '+(event.confirmed?'confirmed':'pending')+'"><div class="event-meta">'+safe(time)+
+    '<span class="symbols">'+icon(event.place)+icon(event.type)+'</span></div><div class="opponent">'+
+    (home?'<strong>'+opponent+'</strong>':opponent)+'</div></div>';
+}
+const category = document.querySelector('#category');
+const free = document.querySelector('#free');
+for (const name of data.categories) category.add(new Option(name,name));
+document.querySelector('#updated').textContent = 'Pre-agonistica · dati Glide del '+data.updated;
+document.querySelector('#legend').innerHTML = [
+  '<li><span class="swatch confirmed"></span> Confermato</li>',
+  '<li><span class="swatch pending"></span> Da confermare</li>',
+  '<li><span class="swatch red"></span> Categoria libera entrambi i giorni</li>',
+  ...Object.keys(icons).map(key=>'<li>'+icon(key)+icons[key][0]+'</li>')
+].join('');
+function render() {
+  const names = category.value ? [category.value] : data.categories;
+  const blocks = [];
+  for (const weekend of data.weekends) {
+    const rows = [];
+    let freeCount = 0;
+    for (const name of names) {
+      const days = weekend.days.map(day=>day.events.filter(event=>event.category===name));
+      const bothFree = days.every(events=>!events.length);
+      if (bothFree) freeCount++;
+      if (free.checked && days.every(events=>events.length)) continue;
+      const cells = days.map(events => {
+        if (!events.length) return '<td class="slot-free">Libero</td>';
+        if (free.checked) return '<td class="slot-free">Occupato</td>';
+        return '<td>' + events.map(eventCard).join('') + '</td>';
+      });
+      rows.push('<tr><th scope="row"'+(bothFree?' class="free-category"':'')+'>'+safe(name)+'</th>'+cells.join('')+'</tr>');
+    }
+    const headings = weekend.days.map(day=>'<th scope="col">'+safe(day.label)+'</th>').join('');
+    blocks.push('<section class="weekend"><h2>'+safe(weekend.label)+'</h2><p class="count">Categorie libere tutto il weekend · '+freeCount+'/'+names.length+
+      '</p>'+(rows.length?'<table aria-label="'+safe(weekend.label)+'"><colgroup><col class="category"><col><col></colgroup><thead><tr><th scope="col">Categoria</th>'+
+      headings+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>':'<p class="empty">Tutti gli slot sono occupati.</p>')+'</section>');
+  }
+  const midweek = data.midweek.filter(event=>names.includes(event.category));
+  if (midweek.length && !free.checked) {
+    blocks.push('<section class="weekend"><h2>Impegni infrasettimanali</h2>'+midweek.map(event=>
+      '<div class="weekday-event"><p>'+safe(event.label)+'<br><strong>'+safe(event.category)+'</strong></p>'+eventCard(event)+'</div>').join('')+'</section>');
+  }
+  document.querySelector('#calendar').innerHTML = blocks.join('');
+}
+category.addEventListener('change',render);
+free.addEventListener('change',render);
+render();
+}
+</script>
+</body>
+</html>
