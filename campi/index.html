@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Occupazione campi</title>
+<style>
+*{box-sizing:border-box}
+:root{font:1rem/1.35 system-ui,sans-serif;color:#142e47;background:#edf3f8}
+body{margin:0} header{background:#122c46;color:white;border-bottom:5px solid #ffd525;padding:1.2rem 0}
+header>div,main{max-width:48rem;margin:auto;padding-inline:.75rem}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);margin:0 0 .25rem} header p{margin:0}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:1rem 0}
+button{color:inherit;background:white;border:1px solid #afc1d4;border-radius:.6rem;min-height:44px;font:inherit;font-weight:650;padding:.3rem;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#122c46;border-color:#122c46}
+.legend{display:flex;flex-wrap:wrap;gap:.45rem .9rem;margin:.5rem 0 1rem;padding:0;list-style:none;font-size:.875rem}
+.legend li,.legend a{display:flex;align-items:center;gap:.32rem}.swatch{width:1rem;height:1rem;border-radius:.22rem;border:1px solid #bbcbd9}
+.booked{background:#dcf2e5}.pending{background:#fff1bd}.collision{background:#ffdee2}.blank{background:white}
+details{margin:.65rem 0;border-radius:.6rem;background:white;border:1px solid #c5d3e2;overflow:hidden}
+summary{cursor:pointer;padding:.7rem;font-weight:700;font-size:1.05rem}
+summary span{font-size:.875rem;font-weight:500;margin-left:.45rem;color:#425b72}
+.content{padding:.25rem .55rem .65rem;background:#edf3f8}
+h3{margin:.35rem 0 .5rem;background:#122c46;color:white;border-radius:.4rem;padding:.45rem .55rem}
+h4{margin:.55rem 0 .2rem}
+.agenda{position:relative;margin:10px 0 17px 3.2rem;background:white;border-radius:.35rem;border:1px solid #c5d3e2}
+.tick{position:absolute;width:100%;border-top:1px solid #c5d3e2;font-size:.76rem;color:#405c75}
+.tick time{position:absolute;right:calc(100% + .35rem);top:-.55em}
+.event{position:absolute;border:1px solid #187456;border-left:4px solid #187456;border-radius:.36rem;overflow:hidden;padding:.15rem .25rem;overflow-wrap:anywhere;line-height:1.12}
+.event.pending{border-color:#986500}
+.event small{font-size:.75rem;display:block;margin-top:.16rem}
+.event.compact{font-size:.75rem;padding-top:0}
+.event.tiny{font-size:0}
+.overlap{position:absolute;left:0;right:0;border-left:4px solid #bd5666}
+.notes{margin:.35rem 0 .65rem;font-size:.92rem}
+.midweek{margin:1rem 0}
+.midweek p{background:white;margin:.25rem 0;padding:.5rem;border-radius:.35rem}
+</style>
+</head>
+<body>
+<header><div><h1>Occupazione campi</h1><p id="updated"></p></div></header>
+<main>
+<nav id="fields" aria-label="Campo"></nav>
+<ul class="legend">
+<li><span class="swatch booked"></span> Confermata</li>
+<li><span class="swatch pending"></span> Da confermare</li>
+<li><span class="swatch collision"></span> Sovrapposizione</li>
+<li><span class="swatch blank"></span> Nessuna partita registrata</li>
+</ul>
+<section id="calendar" aria-label="Agenda del campo"></section>
+</main>
+<script type="application/json" id="data">{"updated": "2026-12-03", "first": "2026-12-03", "last": "2027-04-25", "breaks": ["2026-12-26", "2027-01-02", "2027-01-09"], "fields": {"Primo Maggio": {"2026-12-19": [{"start": 570, "end": 660, "categories": ["2019 Blu"], "confirmed": true, "lane": 0, "width": 2}, {"start": 570, "end": 660, "categories": ["2020/21"], "confirmed": true, "lane": 1, "width": 2}, {"start": 840, "end": 930, "categories": ["2014 Gialli"], "confirmed": true, "lane": 0, "width": 1}, {"start": 930, "end": 1020, "categories": ["2014 Blu"], "confirmed": true, "lane": 0, "width": 1}], "2026-12-13": [{"start": 840, "end": 930, "categories": ["2019 Gialli"], "confirmed": true, "lane": 0, "width": 2}, {"start": 840, "end": 930, "categories": ["2018 Gialli"], "confirmed": true, "lane": 1, "width": 2}, {"start": 930, "end": 1020, "categories": ["2014 Gialli"], "confirmed": false, "lane": 0, "width": 1}], "2027-01-16": [{"start": 570, "end": 660, "categories": ["2019 Gialli"], "confirmed": true, "lane": 0, "width": 2}, {"start": 570, "end": 660, "categories": ["2019 Blu"], "confirmed": true, "lane": 1, "width": 2}, {"start": 840, "end": 930, "categories": ["2014 Gialli"], "confirmed": true, "lane": 0, "width": 1}, {"start": 930, "end": 1020, "categories": ["2014 Blu"], "confirmed": true, "lane": 0, "width": 1}], "2027-01-30": [{"start": 840, "end": 930, "categories": ["2014 Gialli"], "confirmed": true, "lane": 0, "width": 1}], "2026-12-05": [{"start": 570, "end": 660, "categories": ["2020/21"], "confirmed": true, "lane": 0, "width": 1}, {"start": 660, "end": 750, "categories": ["2018 Blu", "2018 Gialli", "2017"], "confirmed": true, "lane": 0, "width": 1}, {"start": 840, "end": 930, "categories": ["2016"], "confirmed": true, "lane": 0, "width": 2}, {"start": 840, "end": 930, "categories": ["2015"], "confirmed": true, "lane": 1, "width": 2}, {"start": 930, "end": 1020, "categories": ["2014 Gialli", "2014 Blu"], "confirmed": true, "lane": 0, "width": 1}], "2026-12-12": [{"start": 570, "end": 660, "categories": ["2018 Blu"], "confirmed": true, "lane": 0, "width": 1}, {"start": 840, "end": 930, "categories": ["2016"], "confirmed": true, "lane": 0, "width": 1}, {"start": 930, "end": 1020, "categories": ["2015"], "confirmed": true, "lane": 0, "width": 1}], "2026-12-06": [{"start": 540, "end": 630, "categories": ["2018 Gialli"], "confirmed": true, "lane": 0, "width": 1}]}, "Superga": {"2027-01-30": [{"start": 900, "end": 990, "categories": ["2011"], "confirmed": true, "lane": 0, "width": 1}, {"start": 1065, "end": 1155, "categories": ["Under 18"], "confirmed": true, "lane": 0, "width": 1}], "2026-12-13": [{"start": 555, "end": 645, "categories": ["2013"], "confirmed": false, "lane": 0, "width": 1}, {"start": 660, "end": 750, "categories": ["2011"], "confirmed": true, "lane": 0, "width": 1}], "2027-01-24": [{"start": 555, "end": 645, "categories": ["2013"], "confirmed": true, "lane": 0, "width": 2}, {"start": 555, "end": 645, "categories": ["2012"], "confirmed": true, "lane": 1, "width": 2}, {"start": 660, "end": 750, "categories": ["2011"], "confirmed": true, "lane": 0, "width": 1}], "2027-04-25": [{"start": 660, "end": 750, "categories": ["2011"], "confirmed": true, "lane": 0, "width": 1}], "2027-02-21": [{"start": 555, "end": 645, "categories": ["2013"], "confirmed": true, "lane": 0, "width": 1}, {"start": 660, "end": 750, "categories": ["2011"], "confirmed": true, "lane": 0, "width": 1}], "2027-03-07": [{"start": 555, "end": 645, "categories": ["2013"], "confirmed": true, "lane": 0, "width": 1}, {"start": 660, "end": 750, "categories": ["2011"], "confirmed": true, "lane": 0, "width": 1}], "2027-03-21": [{"start": 660, "end": 750, "categories": ["2011"], "confirmed": true, "lane": 0, "width": 1}], "2027-04-11": [{"start": 555, "end": 645, "categories": ["2013"], "confirmed": true, "lane": 0, "width": 1}], "2026-12-20": [{"start": 555, "end": 645, "categories": ["2012"], "confirmed": true, "lane": 0, "width": 1}, {"start": 660, "end": 750, "categories": ["2010"], "confirmed": true, "lane": 0, "width": 1}], "2027-01-31": [{"start": 555, "end": 645, "categories": ["2012"], "confirmed": true, "lane": 0, "width": 1}, {"start": 660, "end": 750, "categories": ["2010"], "confirmed": true, "lane": 0, "width": 1}], "2027-02-14": [{"start": 660, "end": 750, "categories": ["2010"], "confirmed": true, "lane": 0, "width": 1}], "2027-02-28": [{"start": 555, "end": 645, "categories": ["2012"], "confirmed": true, "lane": 0, "width": 1}, {"start": 660, "end": 750, "categories": ["2010"], "confirmed": true, "lane": 0, "width": 1}], "2027-03-14": [{"start": 555, "end": 645, "categories": ["2012"], "confirmed": true, "lane": 0, "width": 1}, {"start": 660, "end": 750, "categories": ["2010"], "confirmed": true, "lane": 0, "width": 1}], "2027-04-04": [{"start": 555, "end": 645, "categories": ["2012"], "confirmed": true, "lane": 0, "width": 1}, {"start": 660, "end": 750, "categories": ["2010"], "confirmed": true, "lane": 0, "width": 1}], "2027-04-18": [{"start": 555, "end": 645, "categories": ["2012"], "confirmed": true, "lane": 0, "width": 1}, {"start": 660, "end": 750, "categories": ["2010"], "confirmed": true, "lane": 0, "width": 1}], "2027-01-16": [{"start": 1065, "end": 1155, "categories": ["Under 18"], "confirmed": true, "lane": 0, "width": 1}], "2027-02-06": [{"start": 1065, "end": 1155, "categories": ["Under 18"], "confirmed": true, "lane": 0, "width": 1}], "2027-02-20": [{"start": 1065, "end": 1155, "categories": ["Under 18"], "confirmed": true, "lane": 0, "width": 1}], "2027-03-06": [{"start": 1065, "end": 1155, "categories": ["Under 18"], "confirmed": true, "lane": 0, "width": 1}], "2026-12-06": [{"start": 600, "end": 690, "categories": ["2012"], "confirmed": true, "lane": 0, "width": 1}], "2026-12-05": [{"start": 990, "end": 1080, "categories": ["2011"], "confirmed": true, "lane": 0, "width": 1}], "2026-12-07": [{"start": 900, "end": 990, "categories": ["2012"], "confirmed": true, "lane": 0, "width": 1}]}, "Taccona": {}}}</script>
+<script>
+const data = JSON.parse(document.querySelector('#data').textContent);
+const nav = document.querySelector('#fields');
+const calendar = document.querySelector('#calendar');
+const dayMs = 86400000;
+const day = key => new Date(key+'T12:00:00Z');
+const iso = date => date.toISOString().slice(0,10);
+const plus = (date, offset) => new Date(+date+offset*dayMs);
+const fmt = (date, options) => new Intl.DateTimeFormat('it-IT',{...options,timeZone:'UTC'}).format(date);
+const short = date => fmt(date,{day:'numeric',month:'short'});
+const clock = value => String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0');
+const safe = value => String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const scale = 0.66;
+document.querySelector('#updated').textContent = 'Tutte le categorie · Export Glide del '+fmt(day(data.updated),{day:'2-digit',month:'2-digit',year:'numeric'})+' · 90 minuti a partita';
+function agenda(title, first, last, events) {
+  const pos = time => (time-first)*scale;
+  const points = [...new Set([first,last,...events.flatMap(e=>[e.start,e.end]).filter(v=>v>first&&v<last)])].sort((a,b)=>a-b);
+  const stripes = points.slice(1).map((end,i)=>{
+    const from = points[i];
+    return events.filter(e=>e.start<end&&from<e.end).length>1 ?
+      '<div title="Sovrapposizione '+clock(from)+'–'+clock(end)+'" class="collision overlap" style="top:'+pos(from)+'px;height:'+pos(end-from+first)+'px"></div>' : '';
+  }).join('');
+  let ticks = '';
+  for(let minute=first;minute<=last;minute+=60){
+    ticks += '<div class="tick" style="top:'+pos(minute)+'px"><time>'+clock(minute)+'</time></div>';
+  }
+  const cards = events.map(event=>{
+    const from=Math.max(first,event.start), to=Math.min(last,event.end);
+    if(from>=to) return '';
+    const name=safe(event.categories.join(' + '));
+    const time=clock(event.start)+'–'+clock(event.end);
+    const height=pos(to)-pos(from)-2, width=100/event.width;
+    const density=height<17?' tiny':height<38?' compact':'';
+    return '<div class="event '+(event.confirmed?'booked':'pending')+density+'" aria-label="'+name+' '+time+
+      '" title="'+name+' '+time+'" style="top:'+(pos(from)+1)+'px;height:'+Math.max(1,height)+'px;left:calc('+
+      (event.lane*width)+'% + 2px);width:calc('+width+'% - 4px)"><strong>'+name+'</strong>'+
+      (height>=37?'<small>'+time+'</small>':'')+'</div>';
+  }).join('');
+  return '<h4>'+title+'</h4><div class="agenda" style="height:'+pos(last)+'px">'+stripes+ticks+cards+'</div>';
+}
+function daySection(date, events) {
+  const scheduled=events.filter(e=>e.start);
+  const morning=Math.min(540,...scheduled.map(e=>Math.floor(e.start/60)*60));
+  const evening=Math.max(1140,...scheduled.map(e=>Math.ceil(e.end/60)*60));
+  return '<h3>'+safe(fmt(date,{weekday:'long',day:'numeric',month:'short'}))+'</h3>'+
+    agenda('Mattina',morning,780,scheduled)+agenda('Pomeriggio',780,evening,scheduled)+
+    events.filter(e=>!e.start).map(e=>'<p class="notes">Orario da definire · '+safe(e.categories.join(' + '))+'</p>').join('');
+}
+function selectField(field) {
+  for(const button of nav.children) button.setAttribute('aria-pressed',String(button.textContent===field));
+  const dates=data.fields[field], first=day(data.first);
+  let sat=plus(first, (6-first.getUTCDay()+7)%7);
+  let result='';
+  for(;sat<=day(data.last);sat=plus(sat,7)){
+    const sun=plus(sat,1), a=dates[iso(sat)]||[], b=dates[iso(sun)]||[];
+    const occupied=a.length+b.length;
+    if(!occupied && data.breaks.includes(iso(sat)))continue;
+    const label=short(sat)+' – '+fmt(sun,{day:'numeric',month:'short',year:'numeric'});
+    const summary=occupied?occupied+(occupied===1?' partita':' partite'):'Nessuna partita';
+    result+='<details'+(occupied&&!result.includes(' open')?' open':'')+'><summary>'+safe(label)+
+      '<span>'+summary+'</span></summary><div class="content">'+daySection(sat,a)+daySection(sun,b)+'</div></details>';
+  }
+  const midweek=Object.keys(dates).sort().filter(key=>day(key).getUTCDay()>0&&day(key).getUTCDay()<6);
+  if(midweek.length)result+='<section class="midweek"><h3>Impegni infrasettimanali</h3>'+midweek.map(key=>dates[key].map(event=>
+    '<p><strong>'+safe(fmt(day(key),{weekday:'long',day:'numeric',month:'long'}))+'</strong> · '+
+    (event.start?clock(event.start)+'–'+clock(event.end):'Orario da definire')+' · '+safe(event.categories.join(' + '))+'</p>').join('')).join('')+'</section>';
+  calendar.innerHTML=result;
+}
+for(const field of Object.keys(data.fields)){
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=field;
+  button.addEventListener('click',()=>selectField(field));
+  nav.append(button);
+}
+selectField('Primo Maggio');
+</script>
+</body>
+</html>
