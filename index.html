@@ -64,6 +64,7 @@ if (!rawCalendar.trim().startsWith('{')) {
 } else {
 const data = JSON.parse(rawCalendar);
 const romeDate = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Rome', year:'numeric', month:'2-digit', day:'2-digit'});
+let displayedDate;
 const icons = {
   casa:['Casa','M2 11l10-8 10 8M5 9v12h14V9M10 21v-7h4v7'],
   trasferta:['Trasferta','M3 16v-4l3-2 2-5h8l2 5 3 2v4zM6 10h12M6 16v3m12-3v3'],
@@ -101,6 +102,7 @@ document.querySelector('#legend').innerHTML = [
 ].join('');
 function render() {
   const today = romeDate.format(new Date());
+  displayedDate = today;
   const names = category.value ? [category.value] : data.categories;
   const blocks = [];
   for (const weekend of data.weekends) {
@@ -131,9 +133,15 @@ function render() {
   }
   document.querySelector('#calendar').innerHTML = blocks.join('') || '<p class="empty">Nessun weekend o impegno in programma.</p>';
 }
+function refreshDate() {
+  if (!document.hidden && romeDate.format(new Date()) !== displayedDate) render();
+}
 category.addEventListener('change',render);
 free.addEventListener('change',render);
 render();
+window.addEventListener('pageshow',refreshDate);
+document.addEventListener('visibilitychange',refreshDate);
+window.setInterval(refreshDate,60000);
 }
 </script>
 </body>

@@ -62,6 +62,8 @@ const data = JSON.parse(document.querySelector('#data').textContent);
 const nav = document.querySelector('#fields');
 const calendar = document.querySelector('#calendar');
 const romeDate = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Rome', year:'numeric', month:'2-digit', day:'2-digit'});
+let displayedDate;
+let selectedField = 'Primo Maggio';
 const dayMs = 86400000;
 const day = key => new Date(key+'T12:00:00Z');
 const iso = date => date.toISOString().slice(0,10);
@@ -125,6 +127,8 @@ function daySection(date, events) {
 }
 function selectField(field) {
   const today=romeDate.format(new Date());
+  displayedDate=today;
+  selectedField=field;
   for(const button of nav.children) button.setAttribute('aria-pressed',String(button.textContent===field));
   const dates=data.fields[field], first=day(data.first);
   let sat=plus(first, first.getUTCDay()===0 ? -1 : 6-first.getUTCDay());
@@ -145,6 +149,9 @@ function selectField(field) {
     (event.start?clock(event.start)+'–'+clock(event.end):'Orario da definire')+' · '+safe(event.categories.join(' + '))+' · '+icon(event.type)+' '+safe(event.opponent)+'</p>').join('')).join('')+'</section>';
   calendar.innerHTML=result||'<p class="notes">Nessun weekend o impegno in programma per questo campo.</p>';
 }
+function refreshDate() {
+  if(!document.hidden && romeDate.format(new Date())!==displayedDate)selectField(selectedField);
+}
 for(const field of Object.keys(data.fields)){
   const button=document.createElement('button');
   button.type='button';
@@ -152,7 +159,10 @@ for(const field of Object.keys(data.fields)){
   button.addEventListener('click',()=>selectField(field));
   nav.append(button);
 }
-selectField('Primo Maggio');
+selectField(selectedField);
+window.addEventListener('pageshow',refreshDate);
+document.addEventListener('visibilitychange',refreshDate);
+window.setInterval(refreshDate,60000);
 </script>
 </body>
 </html>
