@@ -61,6 +61,7 @@ h4{margin:.55rem 0 .2rem}
 const data = JSON.parse(document.querySelector('#data').textContent);
 const nav = document.querySelector('#fields');
 const calendar = document.querySelector('#calendar');
+const romeDate = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Rome', year:'numeric', month:'2-digit', day:'2-digit'});
 const dayMs = 86400000;
 const day = key => new Date(key+'T12:00:00Z');
 const iso = date => date.toISOString().slice(0,10);
@@ -123,12 +124,14 @@ function daySection(date, events) {
     events.filter(e=>!e.start).map(e=>'<p class="notes">'+icon(e.type)+' Orario da definire · '+safe(e.categories.join(' + '))+' · '+safe(e.opponent)+'</p>').join('');
 }
 function selectField(field) {
+  const today=romeDate.format(new Date());
   for(const button of nav.children) button.setAttribute('aria-pressed',String(button.textContent===field));
   const dates=data.fields[field], first=day(data.first);
-  let sat=plus(first, (6-first.getUTCDay()+7)%7);
+  let sat=plus(first, first.getUTCDay()===0 ? -1 : 6-first.getUTCDay());
   let result='';
   for(;sat<=day(data.last);sat=plus(sat,7)){
     const sun=plus(sat,1), a=dates[iso(sat)]||[], b=dates[iso(sun)]||[];
+    if(iso(sun)<today)continue;
     const occupied=a.length+b.length;
     if(!occupied && data.breaks.includes(iso(sat)))continue;
     const label=short(sat)+' – '+fmt(sun,{day:'numeric',month:'short',year:'numeric'});
@@ -136,11 +139,11 @@ function selectField(field) {
     result+='<details'+(occupied&&!result.includes(' open')?' open':'')+'><summary>'+safe(label)+
       '<span>'+summary+'</span></summary><div class="content">'+daySection(sat,a)+daySection(sun,b)+'</div></details>';
   }
-  const midweek=Object.keys(dates).sort().filter(key=>day(key).getUTCDay()>0&&day(key).getUTCDay()<6);
+  const midweek=Object.keys(dates).sort().filter(key=>key>=today&&day(key).getUTCDay()>0&&day(key).getUTCDay()<6);
   if(midweek.length)result+='<section class="midweek"><h3>Impegni infrasettimanali</h3>'+midweek.map(key=>dates[key].map(event=>
     '<p><strong>'+safe(fmt(day(key),{weekday:'long',day:'numeric',month:'long'}))+'</strong> · '+
     (event.start?clock(event.start)+'–'+clock(event.end):'Orario da definire')+' · '+safe(event.categories.join(' + '))+' · '+icon(event.type)+' '+safe(event.opponent)+'</p>').join('')).join('')+'</section>';
-  calendar.innerHTML=result;
+  calendar.innerHTML=result||'<p class="notes">Nessun weekend o impegno in programma per questo campo.</p>';
 }
 for(const field of Object.keys(data.fields)){
   const button=document.createElement('button');
